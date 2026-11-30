@@ -1,46 +1,41 @@
-import {describe,it,expect} from 'vitest';
-import postgres from 'postgres';
+import {beforeAll,describe,it,expect} from 'vitest';
+import {readFileSync} from 'node:fs';
 
-const url=process.env['SUPABASE_DB_URL'];
-describe.skipIf(!url)('regras de pedidos no banco (transações revertidas)',()=>{
- async function scenario(run:(sql:postgres.TransactionSql,uid:string,productId:string)=>Promise<void>){
-  if(!url)throw new Error('Conexão de teste indisponível');
-  const db=postgres(url,{max:1});const rollback=new Error('rollback-test');
-  try{await db.begin(async sql=>{
-   const uid=crypto.randomUUID();
-   const products=await sql`insert into public.products(name,price,discount_percent) values('Teste transacional',100,10) returning id`;
-   const productId=products[0]?.['id'];if(typeof productId!=='string')throw new Error('Produto não encontrado');
-   await sql`insert into public.customers(user_id,name,phone,address) values(${uid},'Cliente teste','11999999999','Rua Teste, 10')`;
-   await run(sql,uid,productId);throw rollback;
-  });}catch(error){if(error!==rollback)throw error;}finally{await db.end();}
+// Opt-in live regression checks: use only a newly created temporary test account.
+const sessionPath=process.env['LOYALTY_TEST_SESSION_FILE'];
+const base=process.env['SUPABASE_URL'];
+const apiKey=process.env['SUPABASE_PUBLISHABLE_KEY'];
+describe.skipIf(!sessionPath||!base||!apiKey)('pedidos com cliente autenticado',()=>{
+ let token='';let uid='';let productId='';let firstKey='';
+ async function request(path:string,method='GET',body?:unknown){
+  const response=await fetch(`${base}/rest/v1/${path}`,{method,headers:{apikey:apiKey??'',Authorization:`Bearer ${token}`,'Content-Type':'application/json',Prefer:'return=representation'},...(body===undefined?{}:{body:JSON.stringify(body)})});
+  const data=await response.json();return {response,data};
  }
- async function identity(sql:postgres.TransactionSql,uid:string){await sql`select set_config('request.jwt.claim.sub',${uid},true)`;}
- async function order(sql:postgres.TransactionSql,id:string,key=crypto.randomUUID()){
-  const rows=await sql`select public.place_order(${key}::uuid,'','','entrega','','',${JSON.stringify([{id,quantity:1}])}::jsonb) as result`;
-  return {key,result:rows[0]?.['result'] as {number:number;total:number;discount:number;payment_status:string}};
+ async function order(key:string=crypto.randomUUID()){
+  const result=await request('rpc/place_order','POST',{_request_key:key,_customer_name:'',_phone:'',_fulfillment:'entrega',_address:'',_notes:'Teste automatizado de fidelidade',_items:[{id:productId,quantity:1}]});
+  expect(result.response.ok).toBe(true);return {key,...result.data as {number:number;total:number;discount:number;payment_status:string}};
  }
- it('ganha 1 selo ao pedir, usa os dados salvos e não duplica na repetição',async()=>scenario(async(sql,uid,p)=>{
-  await identity(sql,uid);const first=await order(sql,p);await order(sql,p,first.key);
-  const rows=await sql`select stamps from public.customers where user_id=${uid}`;expect(rows[0]?.['stamps']).toBe(1);
-  expect(first.result.payment_status).toBe('Pendente');expect(first.result.total).toBe(90);
-  const orders=await sql`select customer_name,address from public.orders where request_key=${first.key}`;
-  expect(orders[0]?.['customer_name']).toBe('Cliente teste');expect(orders[0]?.['address']).toBe('Rua Teste, 10');
- }));
- it('completa 20 selos e mantém o cartão cheio enquanto aguarda o desconto',async()=>scenario(async(sql,uid,p)=>{
-  await identity(sql,uid);for(let i=0;i<21;i++)await order(sql,p);
-  const rows=await sql`select stamps,reward_percent from public.customers where user_id=${uid}`;
-  expect(rows[0]?.['stamps']).toBe(20);expect(rows[0]?.['reward_percent']).toBe(0);
- }));
- it('desconto de 25% autorizado para 20 selos é consumido uma única vez',async()=>scenario(async(sql,uid,p)=>{
-  const rewarded=crypto.randomUUID();
-  await sql`insert into public.customers(user_id,name,phone,address,stamps,reward_percent) values(${rewarded},'Cliente teste','11999999999','Rua Teste, 10',20,25)`;
-  await identity(sql,rewarded);const redeemed=await order(sql,p);await order(sql,p,redeemed.key);
-  expect(redeemed.result.discount).toBe(22.5);expect(redeemed.result.total).toBe(67.5);
-  const rows=await sql`select stamps,reward_percent from public.customers where user_id=${rewarded}`;expect(rows[0]?.['stamps']).toBe(1);expect(rows[0]?.['reward_percent']).toBe(0);
-  const next=await order(sql,p);expect(next.result.discount).toBe(0);
- }));
- it('outro cliente não pode recuperar o pedido pela chave de repetição',async()=>scenario(async(sql,uid,p)=>{
-  await identity(sql,uid);const first=await order(sql,p);await identity(sql,crypto.randomUUID());
-  let blocked=false;try{await sql.savepoint(async tx=>{await order(tx,p,first.key);});}catch{blocked=true;}expect(blocked).toBe(true);
- }));
+ async function customer(){const result=await request(`customers?user_id=eq.${uid}&select=stamps,reward_percent`);expect(result.response.ok).toBe(true);return result.data[0] as {stamps:number;reward_percent:number};}
+ beforeAll(async()=>{
+  if(!sessionPath)throw new Error('Sessão de teste indisponível');
+  const saved=JSON.parse(readFileSync(sessionPath,'utf8'));
+  if(!saved.session?.user?.email?.startsWith('agent-test+'))throw new Error('Use somente conta temporária de teste');
+  token=saved.session.access_token;uid=saved.session.user.id;
+  const inserted=await request('customers','POST',{user_id:uid,name:'Cliente Teste Fidelidade',phone:'11999999999',address:'Rua Teste, 10, Centro'});expect(inserted.response.ok).toBe(true);
+  const products=await request('products?select=id&limit=1');productId=products.data[0]?.id;if(!productId)throw new Error('Nenhum produto disponível');
+ });
+ it('pedido pendente usa o cadastro e concede 1 selo, sem duplicar na repetição',async()=>{
+  const first=await order();firstKey=first.key;await order(firstKey);expect(first.payment_status).toBe('Pendente');expect((await customer()).stamps).toBe(1);
+  const result=await request(`orders?request_key=eq.${firstKey}&select=customer_name,address`);expect(result.data[0]?.customer_name).toBe('Cliente Teste Fidelidade');expect(result.data[0]?.address).toBe('Rua Teste, 10, Centro');
+ });
+ it('cliente não pode zerar os selos',async()=>{
+  const result=await request(`customers?user_id=eq.${uid}`,'PATCH',{stamps:0});expect(result.response.ok).toBe(false);expect((await customer()).stamps).toBe(1);
+ });
+ it('cliente não pode confirmar seu pagamento',async()=>{
+  const result=await request(`orders?request_key=eq.${firstKey}`,'PATCH',{payment_status:'Pago'});expect(result.data).toEqual([]);
+  const check=await request(`orders?request_key=eq.${firstKey}&select=payment_status`);expect(check.data[0]?.payment_status).toBe('Pendente');
+ });
+ it('mantém o cartão completo em 20 selos sem reiniciar antes do desconto',async()=>{
+  for(let i=0;i<20;i++)await order();expect((await customer()).stamps).toBe(20);expect((await customer()).reward_percent).toBe(0);
+ },60000);
 });

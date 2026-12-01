@@ -1,4 +1,8 @@
 # Confeitaria — escopo atual
+- [ ] Ativar recursos concluídos e solicitar conexões reais autorizadas pela usuária; não publicar nem migrar sem validação.
+- [ ] Banners e promoções com datas, prévia, ordem e preferência individual por campanha.
+- [ ] Tutorial retomável por administradora e JARVIS em modo de ajuda guiada contextual (sem chamadas pagas de IA).
+- [ ] Preparação de Open Finance Pluggy e Pix dinâmico — sem contratação, cobrança ou simulação; depende de configuração e autorização.
 - [ ] Ajuda individual, senha e validação de cadastro.
 - [ ] Financeiro, contas, CSV, Pix e confirmação manual auditada.
 - [ ] Impressão 58/80 mm, RawBT e instalação na tela inicial.

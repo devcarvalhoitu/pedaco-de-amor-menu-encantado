@@ -43,6 +43,13 @@
       "when": 1796084515310,
       "tag": "0005_parcerias_contratos_visitas",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796161788177,
+      "tag": "0006_promocoes_tutorial_preparacao_integracoes",
+      "breakpoints": true
     }
   ]
 }

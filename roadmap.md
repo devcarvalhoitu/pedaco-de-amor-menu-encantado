@@ -1,4 +1,13 @@
 # Confeitaria — escopo atual
+- [ ] Ajuda individual, senha e validação de cadastro.
+- [ ] Financeiro, contas, CSV, Pix e confirmação manual auditada.
+- [ ] Impressão 58/80 mm, RawBT e instalação na tela inicial.
+- [ ] Clientes, exclusão da fidelidade e reinício da contagem de visitas sem apagar histórico.
+- [ ] Parcerias, contratos, planos, validade e divulgação pública.
+- [ ] Notificações com painel fechado — depende de conexão Firebase Cloud Messaging com web push.
+- [ ] Migração real para Firebase — depende do projeto de destino, acesso seguro, backup e validação; não substituir nem publicar o sistema atual.
+- [ ] Cloudinary, Instagram oficial e e-mail de contratos — dependem das conexões externas ainda não disponíveis.
+- [ ] Conferir fluxos implementados e informar limites reais.
 - [x] Ampliar a logo até a altura da faixa branca e verificar em celular e computador.
 - [x] Adicionar e testar avisos de novos pedidos em todas as abas do painel aberto; som e notificações do aparelho dependem da autorização do navegador e não funcionam com o painel fechado.
 - [x] Atualizar selos por pedido, resgate automático e pagamento visível ao cliente; verificar o fluxo completo.

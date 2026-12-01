@@ -38,3 +38,4 @@ use the editor.
 - Shared storefront and cart components live outside route modules; each public content route owns its metadata.
 
 - The media dashboard is a child of the client-only authenticated layout with an additional admin-role check; RLS independently enforces all writes.
+- Dashboard-wide order alerts and the orders editor share one RLS-scoped five-second query; baseline existing orders before alerting to avoid repeated historical notifications.

@@ -1,4 +1,6 @@
 # Confeitaria — escopo atual
+- [x] Ampliar a logo até a altura da faixa branca e verificar em celular e computador.
+- [x] Adicionar e testar avisos de novos pedidos em todas as abas do painel aberto; som e notificações do aparelho dependem da autorização do navegador e não funcionam com o painel fechado.
 - [x] Atualizar selos por pedido, resgate automático e pagamento visível ao cliente; verificar o fluxo completo.
 - [x] Atualizar nome para Pedaços de amor gourmet, preservando o visual.
 - [x] Incluir bolinha rosa, login, recuperação de senha e acesso restrito.

@@ -1,5 +1,6 @@
 import {useState} from 'react';
-import {useQuery,useQueryClient} from '@tanstack/react-query';
+import {useQueryClient} from '@tanstack/react-query';
+import {useAdminOrders} from './order-notifications';
 import {supabase} from '@/integrations/supabase/client';
 import {Button} from '@/components/ui/button';
 import {money} from '@/lib/shop-types';
@@ -9,7 +10,7 @@ import {CheckCircle2,Clock3} from 'lucide-react';
 type OrderRow={id:string;number:number;customer_name:string;phone:string;total:number;discount:number;payment_status:string;status:string;created_at:string;items:unknown};
 export function OrdersEditor(){
  const qc=useQueryClient();const [saving,setSaving]=useState<string|null>(null);
- const q=useQuery({queryKey:['admin-orders'],refetchInterval:5000,queryFn:async()=>{const {data,error}=await supabase.from('orders').select('*').order('created_at',{ascending:false}).limit(100);if(error)throw error;return data as OrderRow[];}});
+ const q=useAdminOrders();
  async function setPaid(order:OrderRow){if(saving)return;setSaving(order.id);try{const {data,error}=await supabase.from('orders').update({payment_status:'Pago'}).eq('id',order.id).eq('payment_status','Pendente').select('id');if(error||!data?.length){toast.error('Não foi possível confirmar. Atualize os pedidos e tente novamente.');return;}toast.success(`Pagamento do pedido #${order.number} confirmado!`);await Promise.all([qc.invalidateQueries({queryKey:['admin-orders']}),qc.invalidateQueries({queryKey:['customer-orders']}),qc.invalidateQueries({queryKey:['admin-stats']})]);}finally{setSaving(null);}}
  if(q.isPending)return <p>Carregando pedidos...</p>;
  if(q.isError)return <section className="admin-section"><p className="text-destructive">Não foi possível carregar os pedidos.</p></section>;

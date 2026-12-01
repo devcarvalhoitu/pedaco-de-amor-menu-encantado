@@ -14,6 +14,93 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_preferences: {
+        Row: {
+          hidden_tips: string[]
+          user_id: string
+        }
+        Insert: {
+          hidden_tips?: string[]
+          user_id: string
+        }
+        Update: {
+          hidden_tips?: string[]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      bank_accounts: {
+        Row: {
+          account_type: string
+          bank: string
+          created_at: string
+          details: string
+          id: string
+          initial_balance: number
+          nickname: string
+        }
+        Insert: {
+          account_type?: string
+          bank?: string
+          created_at?: string
+          details?: string
+          id?: string
+          initial_balance?: number
+          nickname: string
+        }
+        Update: {
+          account_type?: string
+          bank?: string
+          created_at?: string
+          details?: string
+          id?: string
+          initial_balance?: number
+          nickname?: string
+        }
+        Relationships: []
+      }
+      business_operations: {
+        Row: {
+          auto_print: boolean
+          id: number
+          pix_city: string
+          pix_enabled: boolean
+          pix_key: string
+          pix_name: string
+          print_copies: number
+          print_method: string
+          print_width: number
+          visits_reset_at: string | null
+          visits_reset_by: string | null
+        }
+        Insert: {
+          auto_print?: boolean
+          id?: number
+          pix_city?: string
+          pix_enabled?: boolean
+          pix_key?: string
+          pix_name?: string
+          print_copies?: number
+          print_method?: string
+          print_width?: number
+          visits_reset_at?: string | null
+          visits_reset_by?: string | null
+        }
+        Update: {
+          auto_print?: boolean
+          id?: number
+          pix_city?: string
+          pix_enabled?: boolean
+          pix_key?: string
+          pix_name?: string
+          print_copies?: number
+          print_method?: string
+          print_width?: number
+          visits_reset_at?: string | null
+          visits_reset_by?: string | null
+        }
+        Relationships: []
+      }
       categories: {
         Row: {
           id: string
@@ -32,11 +119,27 @@ export type Database = {
         }
         Relationships: []
       }
+      contract_template: {
+        Row: {
+          body: string
+          id: number
+        }
+        Insert: {
+          body: string
+          id?: number
+        }
+        Update: {
+          body?: string
+          id?: number
+        }
+        Relationships: []
+      }
       customers: {
         Row: {
           address: string
           created_at: string
           email: string
+          loyalty_active: boolean
           marketing_opt_in: boolean
           name: string
           phone: string
@@ -48,6 +151,7 @@ export type Database = {
           address?: string
           created_at?: string
           email?: string
+          loyalty_active?: boolean
           marketing_opt_in?: boolean
           name?: string
           phone?: string
@@ -59,6 +163,7 @@ export type Database = {
           address?: string
           created_at?: string
           email?: string
+          loyalty_active?: boolean
           marketing_opt_in?: boolean
           name?: string
           phone?: string
@@ -67,6 +172,98 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      finance_categories: {
+        Row: {
+          id: string
+          name: string
+        }
+        Insert: {
+          id?: string
+          name: string
+        }
+        Update: {
+          id?: string
+          name?: string
+        }
+        Relationships: []
+      }
+      finance_entries: {
+        Row: {
+          account_id: string | null
+          amount: number
+          category_id: string | null
+          created_at: string
+          created_by: string | null
+          date: string
+          direction: string
+          id: string
+          import_key: string | null
+          notes: string
+          order_id: string | null
+          partner_contract_id: string | null
+          voided: boolean
+        }
+        Insert: {
+          account_id?: string | null
+          amount: number
+          category_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          date?: string
+          direction: string
+          id?: string
+          import_key?: string | null
+          notes?: string
+          order_id?: string | null
+          partner_contract_id?: string | null
+          voided?: boolean
+        }
+        Update: {
+          account_id?: string | null
+          amount?: number
+          category_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          date?: string
+          direction?: string
+          id?: string
+          import_key?: string | null
+          notes?: string
+          order_id?: string | null
+          partner_contract_id?: string | null
+          voided?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "finance_entries_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "bank_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "finance_entries_category_id_fkey"
+            columns: ["category_id"]
+            isOneToOne: false
+            referencedRelation: "finance_categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "finance_entries_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "finance_entries_partner_contract_id_fkey"
+            columns: ["partner_contract_id"]
+            isOneToOne: false
+            referencedRelation: "partner_contracts"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       orders: {
         Row: {
@@ -81,6 +278,8 @@ export type Database = {
           items: Json
           notes: string
           number: number
+          payment_account_id: string | null
+          payment_method: string
           payment_status: string
           phone: string
           request_key: string
@@ -99,6 +298,8 @@ export type Database = {
           items: Json
           notes?: string
           number?: never
+          payment_account_id?: string | null
+          payment_method?: string
           payment_status?: string
           phone: string
           request_key: string
@@ -117,13 +318,282 @@ export type Database = {
           items?: Json
           notes?: string
           number?: never
+          payment_account_id?: string | null
+          payment_method?: string
           payment_status?: string
           phone?: string
           request_key?: string
           status?: string
           total?: number
         }
+        Relationships: [
+          {
+            foreignKeyName: "orders_payment_account_id_fkey"
+            columns: ["payment_account_id"]
+            isOneToOne: false
+            referencedRelation: "bank_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partner_clicks: {
+        Row: {
+          created_at: string
+          id: string
+          partner_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          partner_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          partner_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_clicks_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partner_contracts: {
+        Row: {
+          accepted_at: string | null
+          amount: number
+          created_at: string
+          id: string
+          months: number
+          partner_id: string
+          plan_name: string
+          signature: string | null
+          snapshot: string
+          status: string
+          token: string
+        }
+        Insert: {
+          accepted_at?: string | null
+          amount: number
+          created_at?: string
+          id?: string
+          months: number
+          partner_id: string
+          plan_name: string
+          signature?: string | null
+          snapshot: string
+          status?: string
+          token?: string
+        }
+        Update: {
+          accepted_at?: string | null
+          amount?: number
+          created_at?: string
+          id?: string
+          months?: number
+          partner_id?: string
+          plan_name?: string
+          signature?: string | null
+          snapshot?: string
+          status?: string
+          token?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_contracts_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partners: {
+        Row: {
+          banner_url: string
+          city: string
+          created_at: string
+          deleted: boolean
+          display_name: string
+          document: string
+          email: string
+          ends_at: string | null
+          facebook: string
+          id: string
+          instagram: string
+          legal_name: string
+          logo_url: string
+          months: number
+          payment_status: string
+          person_type: string
+          phone: string
+          plan_id: string | null
+          presentation: string
+          responsible: string
+          starts_at: string | null
+          status: string
+          target_url: string
+          tiktok: string
+          website: string
+          youtube: string
+        }
+        Insert: {
+          banner_url?: string
+          city?: string
+          created_at?: string
+          deleted?: boolean
+          display_name?: string
+          document: string
+          email: string
+          ends_at?: string | null
+          facebook?: string
+          id?: string
+          instagram?: string
+          legal_name: string
+          logo_url?: string
+          months?: number
+          payment_status?: string
+          person_type: string
+          phone?: string
+          plan_id?: string | null
+          presentation?: string
+          responsible?: string
+          starts_at?: string | null
+          status?: string
+          target_url?: string
+          tiktok?: string
+          website?: string
+          youtube?: string
+        }
+        Update: {
+          banner_url?: string
+          city?: string
+          created_at?: string
+          deleted?: boolean
+          display_name?: string
+          document?: string
+          email?: string
+          ends_at?: string | null
+          facebook?: string
+          id?: string
+          instagram?: string
+          legal_name?: string
+          logo_url?: string
+          months?: number
+          payment_status?: string
+          person_type?: string
+          phone?: string
+          plan_id?: string | null
+          presentation?: string
+          responsible?: string
+          starts_at?: string | null
+          status?: string
+          target_url?: string
+          tiktok?: string
+          website?: string
+          youtube?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partners_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "partnership_plans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partnership_plans: {
+        Row: {
+          discount_3: number
+          discount_6: number
+          id: string
+          monthly_price: number
+          name: string
+        }
+        Insert: {
+          discount_3?: number
+          discount_6?: number
+          id?: string
+          monthly_price: number
+          name: string
+        }
+        Update: {
+          discount_3?: number
+          discount_6?: number
+          id?: string
+          monthly_price?: number
+          name?: string
+        }
         Relationships: []
+      }
+      payment_events: {
+        Row: {
+          admin_id: string
+          created_at: string
+          id: string
+          new_status: string
+          old_status: string
+          order_id: string
+        }
+        Insert: {
+          admin_id: string
+          created_at?: string
+          id?: string
+          new_status: string
+          old_status: string
+          order_id: string
+        }
+        Update: {
+          admin_id?: string
+          created_at?: string
+          id?: string
+          new_status?: string
+          old_status?: string
+          order_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_events_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payment_reports: {
+        Row: {
+          created_at: string
+          id: string
+          order_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          order_id: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          order_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_reports_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       products: {
         Row: {
@@ -186,6 +656,7 @@ export type Database = {
           id: number
           logo_url: string
           name: string
+          show_partners: boolean
           tagline: string
           theme: string
           whatsapp: string
@@ -203,6 +674,7 @@ export type Database = {
           id?: number
           logo_url?: string
           name?: string
+          show_partners?: boolean
           tagline?: string
           theme?: string
           whatsapp?: string
@@ -220,6 +692,7 @@ export type Database = {
           id?: number
           logo_url?: string
           name?: string
+          show_partners?: boolean
           tagline?: string
           theme?: string
           whatsapp?: string
@@ -318,7 +791,24 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      accept_partner_contract: {
+        Args: { _accept: boolean; _signature: string; _token: string }
+        Returns: undefined
+      }
+      activate_partner: {
+        Args: { _account_id: string; _contract_id: string }
+        Returns: undefined
+      }
+      change_order_payment: {
+        Args: { _account_id?: string; _order_id: string; _status: string }
+        Returns: undefined
+      }
+      create_partner_contract: {
+        Args: { _partner_id: string }
+        Returns: string
+      }
       dashboard_stats: { Args: { _days?: number }; Returns: Json }
+      get_partner_contract: { Args: { _token: string }; Returns: Json }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -338,7 +828,14 @@ export type Database = {
         }
         Returns: Json
       }
+      public_partner_list: { Args: never; Returns: Json }
+      public_pix_config: { Args: never; Returns: Json }
+      record_partner_click: {
+        Args: { _partner_id: string }
+        Returns: undefined
+      }
       record_visit: { Args: { _session_id: string }; Returns: undefined }
+      reset_visit_count: { Args: never; Returns: string }
     }
     Enums: {
       app_role: "admin"

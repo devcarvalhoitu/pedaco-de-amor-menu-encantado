@@ -1,0 +1,4 @@
+import {queryOptions} from '@tanstack/react-query';
+import {supabase} from '@/integrations/supabase/client';
+export const operationsQuery=queryOptions({queryKey:['business-operations'],queryFn:async()=>{const {data,error}=await supabase.from('business_operations').select('*').eq('id',1).single();if(error)throw error;return data;}});
+export const financeQuery=queryOptions({queryKey:['finance'],refetchInterval:15000,queryFn:async()=>{const [a,e,c]=await Promise.all([supabase.from('bank_accounts').select('*').order('created_at'),supabase.from('finance_entries').select('*').order('date',{ascending:false}),supabase.from('finance_categories').select('*').order('name')]);if(a.error||e.error||c.error)throw new Error('Não foi possível carregar o financeiro.');return {accounts:a.data,entries:e.data,categories:c.data};}});

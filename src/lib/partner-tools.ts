@@ -1,0 +1,5 @@
+import {isValid as cpfValid} from '@fnando/cpf';
+import {isValid as cnpjValid} from '@fnando/cnpj';
+export function validDocument(type:string,value:string){return type==='CPF'?cpfValid(value):type==='CNPJ'?cnpjValid(value):false;}
+export function partnershipPrice(price:number,months:number,discount3:number,discount6:number){if(![1,3,6].includes(months))throw new Error('Período inválido.');return Math.round(price*months*(100-(months===3?discount3:months===6?discount6:0)))/100;}
+export function publicPartnerEligible(p:{status:string;payment_status:string;deleted:boolean;starts_at:string|null;ends_at:string|null},now:number){return !p.deleted&&p.status==='Ativo'&&p.payment_status==='Pago'&&Boolean(p.starts_at&&p.ends_at&&Date.parse(p.starts_at)<=now&&Date.parse(p.ends_at)>now);}

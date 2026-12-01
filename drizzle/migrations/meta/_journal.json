@@ -29,6 +29,20 @@
       "when": 1795738805856,
       "tag": "0003_selos_por_pedido_pagamento_cliente",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796084264127,
+      "tag": "0004_financeiro_pagamentos_preferencias",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796084515310,
+      "tag": "0005_parcerias_contratos_visitas",
+      "breakpoints": true
     }
   ]
 }

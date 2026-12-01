@@ -1,7 +1,7 @@
 import {describe,it,expect} from 'vitest';
 import {financeTotals,accountBalance,crc16,pixCode,passwordError,parseFinanceCsv,emailSuggestion} from '@/lib/business-tools';
 import type {FinanceEntry} from '@/lib/business-tools';
-const entry=(id:string,amount:number,direction='Entrada',voided=false):FinanceEntry=>({id,amount,direction,voided,account_id:'conta',category_id:null,order_id:null,partner_contract_id:null,import_key:null,date:'2026-12-01',notes:'',created_at:'2026-12-01T00:00:00Z',created_by:null});
+const entry=(id:string,amount:number,direction='Entrada',voided=false):FinanceEntry=>({id,amount,direction,voided,account_id:'conta',category_id:null,order_id:null,partner_contract_id:null,import_key:null,date:'2026-12-01',notes:'',created_at:'2026-12-01T00:00:00Z',created_by:null,provider:null,provider_transaction_id:null});
 describe('financeiro e regras do negócio',()=>{
  it('exclui pagamentos cancelados de entradas e ganho',()=>expect(financeTotals([entry('a',100),entry('b',20,'Saída'),entry('c',90,'Entrada',true)])).toEqual({income:100,expenses:20,profit:80}));
  it('inclui o saldo inicial de cada conta',()=>expect(accountBalance(50,[entry('a',100),entry('b',20,'Saída')],'conta')).toBe(130));

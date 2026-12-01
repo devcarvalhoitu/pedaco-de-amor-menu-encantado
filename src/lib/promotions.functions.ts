@@ -1,0 +1,2 @@
+import {createServerFn} from '@tanstack/react-start';
+export const getPromotions=createServerFn({method:'GET'}).handler(async()=>{const {publicClient,displayImage}=await import('./shop.server');const {data,error}=await publicClient().from('promotions').select('*').order('position');if(error)throw new Error('Não foi possível carregar promoções.');return Promise.all(data.map(async p=>({...p,image_url:await displayImage(p.image_url)})));});

@@ -153,3 +153,21 @@
 .loyalty-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; }
 .loyalty-grid span { aspect-ratio:1; border-radius:14px; border:2px dashed var(--border); display:grid; place-items:center; color:var(--primary); }
 .loyalty-grid span[data-on='true'] { background:var(--primary); color:var(--primary-foreground); border-style:solid; border-color:var(--primary); }
+.promotion-banner { position:relative; overflow:hidden; min-height:230px; border-radius:var(--radius-md); background:var(--secondary); color:var(--foreground); }
+.promotion-banner[data-tone='chocolate'] { background:var(--foreground); color:var(--primary-foreground); }
+.promotion-banner[data-tone='cream'] { background:var(--muted); }
+.promotion-image { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.promotion-copy { position:relative; width:fit-content; max-width:100%; padding:24px; background:var(--card); color:var(--foreground); margin:16px; border-radius:var(--radius-md); }
+.promotion-copy h2 { font-size:24px; margin-bottom:8px; overflow-wrap:anywhere; }
+.promotion-copy p { font-size:13px; margin-bottom:10px; overflow-wrap:anywhere; }
+.promotion-copy strong { display:block; overflow-wrap:anywhere; }
+.promotion-banner[data-position='center'] .promotion-copy { margin-inline:auto; text-align:center; }
+.promotion-banner[data-position='right'] .promotion-copy { margin-left:auto; text-align:right; }
+.admin-sidebar { overflow-y:auto; }
+@media(max-width:760px) {
+ .admin-sidebar { overflow-x:auto; overflow-y:hidden; max-width:100vw; }
+ .admin-main .editor-row > div { min-width:0; overflow-wrap:anywhere; }
+ .admin-main .editor-row strong { overflow-wrap:anywhere; }
+ .admin-main .stats-grid strong { font-size:22px; overflow-wrap:anywhere; }
+ .admin-main > .flex button { white-space:normal; height:auto; min-height:36px; }
+}

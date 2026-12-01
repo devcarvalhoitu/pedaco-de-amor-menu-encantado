@@ -1,17 +1,17 @@
 # Confeitaria — escopo atual
-- [ ] Ativar recursos concluídos e solicitar conexões reais autorizadas pela usuária; não publicar nem migrar sem validação.
-- [ ] Banners e promoções com datas, prévia, ordem e preferência individual por campanha.
-- [ ] Tutorial retomável por administradora e JARVIS em modo de ajuda guiada contextual (sem chamadas pagas de IA).
-- [ ] Preparação de Open Finance Pluggy e Pix dinâmico — sem contratação, cobrança ou simulação; depende de configuração e autorização.
-- [ ] Ajuda individual, senha e validação de cadastro.
-- [ ] Financeiro, contas, CSV, Pix e confirmação manual auditada.
-- [ ] Impressão 58/80 mm, RawBT e instalação na tela inicial.
-- [ ] Clientes, exclusão da fidelidade e reinício da contagem de visitas sem apagar histórico.
-- [ ] Parcerias, contratos, planos, validade e divulgação pública.
+- [x] Recursos locais disponíveis; conexão Mercado Pago recusada no cartão, Firebase web push incompleto; nenhuma cobrança real ou publicação feita.
+- [x] Banners e promoções com datas, prévia, ordem e preferência individual por campanha.
+- [x] Tutorial retomável por administradora e JARVIS em modo de ajuda guiada contextual (sem chamadas pagas de IA).
+- [x] Preparação de Open Finance Pluggy e Pix dinâmico — sem contratação, cobrança ou simulação; depende de configuração e autorização.
+- [x] Ajuda individual, senha com mostrar/ocultar e validação mínima de cadastro.
+- [x] Financeiro, contas, CSV, Pix estático e confirmação/cancelamento manual auditados.
+- [x] Comprovantes 58/80 mm, envio ao RawBT e manifest de instalação; hardware não testado.
+- [x] Clientes, exclusão da fidelidade e reinício da contagem de visitas sem apagar histórico; telas ainda não verificadas ponta a ponta.
+- [x] Parcerias, contratos, planos, validade e divulgação pública implementados; aceite/ativação completos ainda não verificados.
 - [ ] Notificações com painel fechado — depende de conexão Firebase Cloud Messaging com web push.
 - [ ] Migração real para Firebase — depende do projeto de destino, acesso seguro, backup e validação; não substituir nem publicar o sistema atual.
 - [ ] Cloudinary, Instagram oficial e e-mail de contratos — dependem das conexões externas ainda não disponíveis.
-- [ ] Conferir fluxos implementados e informar limites reais.
+- [x] Testados: banner público mobile, tutorial, ajuda contextual, conta financeira e pagamento/cancelamento auditado; 27 testes automatizados passaram.
 - [x] Ampliar a logo até a altura da faixa branca e verificar em celular e computador.
 - [x] Adicionar e testar avisos de novos pedidos em todas as abas do painel aberto; som e notificações do aparelho dependem da autorização do navegador e não funcionam com o painel fechado.
 - [x] Atualizar selos por pedido, resgate automático e pagamento visível ao cliente; verificar o fluxo completo.
@@ -24,4 +24,11 @@
 - [x] Exibir o CNPJ 31.751.179/0001-42 no rodapé.
 - [x] Gráficos de movimento (visitas/pedidos por dia) e doces mais vendidos no painel.
 - [ ] Número de WhatsApp da empresa — aguarda o número (veio incompleto no pedido).
-- [ ] Controle de conta bancária (entradas/saídas) — fora do escopo dos créditos atuais.
+- [x] Controle manual de contas e entradas/saídas incluído.
+
+## Bloqueios externos e validação restante
+- [ ] Open Finance real — falta conta Pluggy, credenciais via conexão segura e aprovação das condições/custos.
+- [ ] Pix automático — falta conectar Mercado Pago/EFI; cobrança e webhook real não implementados nem ativos.
+- [ ] JARVIS IA conversacional — apenas ajuda guiada disponível; falta definir conversa/armazenamento e autorizar integração de IA.
+- [ ] Ajuste da confirmação de e-mail, comprovantes anexados, contratos por e-mail, fotos no cadastro de produtos e padronização completa de exclusões — não concluídos nesta entrega.
+- [ ] Web Bluetooth — falta identificar serviço compatível da Knup e teste no aparelho.

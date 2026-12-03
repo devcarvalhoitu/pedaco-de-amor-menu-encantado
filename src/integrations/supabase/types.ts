@@ -424,6 +424,7 @@ export type Database = {
       partner_contracts: {
         Row: {
           accepted_at: string | null
+          activated_at: string | null
           amount: number
           created_at: string
           id: string
@@ -438,6 +439,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           accepted_at?: string | null
+          activated_at?: string | null
           amount: number
           created_at?: string
           id?: string
@@ -451,6 +453,7 @@ export type Database = {
         }
         Update: {
           accepted_at?: string | null
+          activated_at?: string | null
           amount?: number
           created_at?: string
           id?: string
@@ -471,6 +474,22 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      partner_public_updates: {
+        Row: {
+          changed_at: string
+          id: number
+        }
+        ComputedFields: never
+        Insert: {
+          changed_at?: string
+          id: number
+        }
+        Update: {
+          changed_at?: string
+          id?: number
+        }
+        Relationships: []
       }
       partners: {
         Row: {
@@ -493,6 +512,7 @@ export type Database = {
           phone: string
           plan_id: string | null
           presentation: string
+          publication_disabled: boolean
           responsible: string
           starts_at: string | null
           status: string
@@ -522,6 +542,7 @@ export type Database = {
           phone?: string
           plan_id?: string | null
           presentation?: string
+          publication_disabled?: boolean
           responsible?: string
           starts_at?: string | null
           status?: string
@@ -550,6 +571,7 @@ export type Database = {
           phone?: string
           plan_id?: string | null
           presentation?: string
+          publication_disabled?: boolean
           responsible?: string
           starts_at?: string | null
           status?: string
@@ -575,6 +597,7 @@ export type Database = {
           id: string
           monthly_price: number
           name: string
+          requires_payment: boolean
         }
         ComputedFields: never
         Insert: {
@@ -583,6 +606,7 @@ export type Database = {
           id?: string
           monthly_price: number
           name: string
+          requires_payment?: boolean
         }
         Update: {
           discount_3?: number
@@ -590,6 +614,7 @@ export type Database = {
           id?: string
           monthly_price?: number
           name?: string
+          requires_payment?: boolean
         }
         Relationships: []
       }
@@ -978,6 +1003,7 @@ export type Database = {
         Args: { _account_id: string; _contract_id: string }
         Returns: undefined
       }
+      approve_partner: { Args: { _partner_id: string }; Returns: undefined }
       change_order_payment: {
         Args: { _account_id?: string; _order_id: string; _status: string }
         Returns: undefined

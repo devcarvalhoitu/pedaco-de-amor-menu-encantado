@@ -50,6 +50,13 @@
       "when": 1796161788177,
       "tag": "0006_promocoes_tutorial_preparacao_integracoes",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796330219676,
+      "tag": "0007_partner_automatic_publication",
+      "breakpoints": true
     }
   ]
 }

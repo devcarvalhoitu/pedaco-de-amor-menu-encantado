@@ -40,7 +40,9 @@ use the editor.
 - The media dashboard is a child of the client-only authenticated layout with an additional admin-role check; RLS independently enforces all writes.
 - Dashboard-wide order alerts and the orders editor share one RLS-scoped five-second query; baseline existing orders before alerting to avoid repeated historical notifications.
 - Payment changes use an admin-only atomic database function with immutable audit events and a unique linked finance entry; cancellation voids the entry without deleting orders or changing loyalty.
-- Partner contracts are snapshotted and frozen after acceptance; public partner projections exclude documents and require approval, confirmed payment and unexpired dates.
+- Partner contracts are snapshotted and frozen after acceptance; public partner projections exclude documents and require approval, valid dates and confirmed payment only when the plan requires it.
 - Promotions load through public RLS-scoped reads; campaign dismissal keys are per campaign and frequency, never a global promotional opt-out.
-- Tutorial progress is admin-owned persistent data; JARVIS currently uses explicit guided topics, not model inference or a simulated chat.
+- Tutorial progress is admin-owned persistent data; JARVIS uses a transparent local conversational guide with in-session context and admin-authorized real summaries, never model inference without explicit consumption approval.
 - Home-screen installation is manifest-only; do not add offline caching or imply that messaging credentials authorize Firebase database migration.
+
+- Partner publication has one database eligibility predicate and a public data-free update signal; Home refetches on changes and filters expiry locally, without exposing private partner rows.

@@ -32,3 +32,9 @@
 - [ ] JARVIS IA conversacional — apenas ajuda guiada disponível; falta definir conversa/armazenamento e autorizar integração de IA.
 - [ ] Ajuste da confirmação de e-mail, comprovantes anexados, contratos por e-mail, fotos no cadastro de produtos e padronização completa de exclusões — não concluídos nesta entrega.
 - [ ] Web Bluetooth — falta identificar serviço compatível da Knup e teste no aparelho.
+
+## Ajustes de parceiros e JARVIS
+- [ ] Publicação automática por aprovação, pagamento e validade; links e carrossel, sem cadastros duplicados.
+- [ ] Retirar somente a interface de migração do painel.
+- [ ] Conversa contextual e acolhedora do JARVIS sem IA paga (consumo recusado pela usuária).
+- [ ] Testar parceiros e conversa no painel e na Home em computador e celular.

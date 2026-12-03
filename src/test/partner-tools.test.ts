@@ -6,4 +6,15 @@ describe('parcerias',()=>{
  it('aceita apenas períodos de 1, 3 ou 6 meses',()=>{expect(partnershipPrice(49,3,10,0)).toBe(132.3);expect(partnershipPrice(49,6,0,20)).toBe(235.2);expect(()=>partnershipPrice(49,2,0,0)).toThrow();});
  it('não divulga parceria vencida nem não paga',()=>{const p={status:'Ativo',payment_status:'Pago',deleted:false,starts_at:'2026-11-01T00:00:00Z',ends_at:'2026-12-01T00:00:00Z'};expect(publicPartnerEligible(p,Date.parse('2026-12-01T00:00:00Z'))).toBe(false);expect(publicPartnerEligible({...p,ends_at:'2027-01-01T00:00:00Z',payment_status:'Pendente'},Date.parse('2026-12-01T00:00:00Z'))).toBe(false);});
  it('rejeita documentos inválidos',()=>{expect(validDocument('CPF','11111111111')).toBe(false);expect(validDocument('CNPJ','00000000000000')).toBe(false);});
+ const now=Date.parse('2026-12-03T12:00:00Z');const approved={status:'Aprovado',payment_status:'Pago',deleted:false,starts_at:'2026-12-01T00:00:00Z',ends_at:'2027-01-01T00:00:00Z'};
+ it('aprovação publica parceiro pago no prazo',()=>expect(publicPartnerEligible(approved,now)).toBe(true));
+ it('pendente não aparece mesmo com pagamento',()=>expect(publicPartnerEligible({...approved,status:'Pendente'},now)).toBe(false));
+ it('recusado não aparece',()=>expect(publicPartnerEligible({...approved,status:'Recusado'},now)).toBe(false));
+ it('desativado sai da Home',()=>expect(publicPartnerEligible({...approved,publication_disabled:true},now)).toBe(false));
+ it('expira exatamente no fim do prazo',()=>expect(publicPartnerEligible({...approved,ends_at:'2026-12-03T12:00:00Z'},now)).toBe(false));
+ it('gratuito dispensa pagamento',()=>expect(publicPartnerEligible({...approved,payment_status:'Pendente',monthly_price:0},now)).toBe(true));
+ it('condição configurada pode dispensar pagamento',()=>expect(publicPartnerEligible({...approved,payment_status:'Pendente',requires_payment:false},now)).toBe(true));
+ it('plano pago bloqueia pagamento pendente',()=>expect(publicPartnerEligible({...approved,payment_status:'Pendente',requires_payment:true,monthly_price:49},now)).toBe(false));
+ it('não publica antes do início',()=>expect(publicPartnerEligible({...approved,starts_at:'2026-12-04T00:00:00Z'},now)).toBe(false));
+ it('renovação estende a exibição',()=>expect(publicPartnerEligible({...approved,ends_at:'2027-02-01T00:00:00Z'},Date.parse('2027-01-15T00:00:00Z'))).toBe(true));
 });

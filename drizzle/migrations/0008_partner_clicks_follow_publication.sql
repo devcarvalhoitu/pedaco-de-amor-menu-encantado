@@ -1,0 +1,1 @@
+CREATE OR REPLACE FUNCTION public.record_partner_click(_partner_id uuid) RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path='' AS $$ BEGIN INSERT INTO public.partner_clicks(partner_id) SELECT p.id FROM jsonb_to_recordset(public.public_partner_list()) AS p(id uuid) WHERE p.id=_partner_id; END $$;

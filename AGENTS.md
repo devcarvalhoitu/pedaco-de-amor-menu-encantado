@@ -46,3 +46,5 @@ use the editor.
 - Home-screen installation is manifest-only; do not add offline caching or imply that messaging credentials authorize Firebase database migration.
 
 - Partner publication has one database eligibility predicate and a public data-free update signal; Home refetches on changes and filters expiry locally, without exposing private partner rows.
+
+- JARVIS session history is scoped to the signed-in user and current browser tab; never share administrative summaries between accounts.

@@ -7,7 +7,7 @@
 - [x] Financeiro, contas, CSV, Pix estático e confirmação/cancelamento manual auditados.
 - [x] Comprovantes 58/80 mm, envio ao RawBT e manifest de instalação; hardware não testado.
 - [x] Clientes, exclusão da fidelidade e reinício da contagem de visitas sem apagar histórico; telas ainda não verificadas ponta a ponta.
-- [x] Parcerias, contratos, planos, validade e divulgação pública implementados; aceite/ativação completos ainda não verificados.
+- [x] Parcerias, contratos, aceite, ativação e renovação verificados com dados temporários; publicação, edição, recusa, desativação e vencimento sincronizados com a Home.
 - [ ] Notificações com painel fechado — depende de conexão Firebase Cloud Messaging com web push.
 - [ ] Migração real para Firebase — depende do projeto de destino, acesso seguro, backup e validação; não substituir nem publicar o sistema atual.
 - [ ] Cloudinary, Instagram oficial e e-mail de contratos — dependem das conexões externas ainda não disponíveis.
@@ -29,12 +29,14 @@
 ## Bloqueios externos e validação restante
 - [ ] Open Finance real — falta conta Pluggy, credenciais via conexão segura e aprovação das condições/custos.
 - [ ] Pix automático — falta conectar Mercado Pago/EFI; cobrança e webhook real não implementados nem ativos.
-- [ ] JARVIS IA conversacional — apenas ajuda guiada disponível; falta definir conversa/armazenamento e autorizar integração de IA.
+- [ ] JARVIS com IA — consumo explicitamente recusado; ajuda guiada contextual funciona sem IA paga.
 - [ ] Ajuste da confirmação de e-mail, comprovantes anexados, contratos por e-mail, fotos no cadastro de produtos e padronização completa de exclusões — não concluídos nesta entrega.
 - [ ] Web Bluetooth — falta identificar serviço compatível da Knup e teste no aparelho.
 
 ## Ajustes de parceiros e JARVIS
-- [ ] Publicação automática por aprovação, pagamento e validade; links e carrossel, sem cadastros duplicados.
-- [ ] Retirar somente a interface de migração do painel.
-- [ ] Conversa contextual e acolhedora do JARVIS sem IA paga (consumo recusado pela usuária).
-- [ ] Testar parceiros e conversa no painel e na Home em computador e celular.
+- [x] Publicação automática por aprovação, pagamento e validade; links e carrossel, sem cadastros duplicados.
+- [x] Retirar somente a interface de migração do painel.
+- [x] Conversa contextual e acolhedora do JARVIS sem IA paga (consumo recusado pela usuária).
+- [x] Testar parceiros e conversa no painel e na Home em computador e celular.
+
+- [x] Conferência: 42 testes locais e 3 testes de regras reais passaram; fluxo administrativo e Home verificados com conta temporária, incluindo renovação e vencimento com a página aberta.

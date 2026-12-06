@@ -42,7 +42,7 @@
 - [x] Conferência: 42 testes locais e 3 testes de regras reais passaram; fluxo administrativo e Home verificados com conta temporária, incluindo renovação e vencimento com a página aberta.
 
 ## Migração solicitada para Firebase
-- [ ] Confirmar projeto Firebase de destino e conectar acesso a autenticação, dados e arquivos; conexões atuais são apenas de mensagens.
+- [ ] Confirmar projeto Firebase de destino e conectar acesso a autenticação, dados e arquivos; acesso Google Cloud recusado nesta solicitação, conexões atuais são apenas de mensagens.
 - [ ] Obter exportação protegida do banco e cópia dos arquivos antes de qualquer transferência.
 - [ ] Adaptar login, permissões e operações de pedidos, fidelidade, pagamentos e parcerias; testar em destino isolado.
 - [ ] Transferir e comparar registros e arquivos; manter sistema atual até validação completa.

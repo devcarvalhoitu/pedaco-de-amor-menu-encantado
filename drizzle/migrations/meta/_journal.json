@@ -78,6 +78,13 @@
       "when": 1796343283750,
       "tag": "0010_allow_refusing_paid_partners",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796857806785,
+      "tag": "0011_partner_approval_publishes_immediately",
+      "breakpoints": true
     }
   ]
 }

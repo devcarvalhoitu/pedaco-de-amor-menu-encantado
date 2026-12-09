@@ -1,0 +1,9 @@
+import {useEffect,useState} from 'react';
+import {Button} from '@/components/ui/button';
+import {Bluetooth,Smartphone,Unplug} from 'lucide-react';
+import {toast} from 'sonner';
+import {rawbtDevice,saveRawbtDevice,RAWBT_APP_URL} from '@/lib/receipt';
+type BtNavigator=Navigator&{bluetooth?:{requestDevice(o:{acceptAllDevices:boolean}):Promise<{name?:string;id:string}>}};
+export function PrinterDevice(){const [device,setDevice]=useState<string|null>(null);useEffect(()=>setDevice(rawbtDevice()),[]);
+async function connect(){const nav=navigator as BtNavigator;if(!nav.bluetooth){toast.info('Este navegador não abre a busca Bluetooth. Abrindo o RawBT para você escolher a impressora.');window.location.href=RAWBT_APP_URL;return;}try{const d=await nav.bluetooth.requestDevice({acceptAllDevices:true});const name=d.name||'Impressora Bluetooth';saveRawbtDevice(name);setDevice(name);toast.success(`${name} selecionada. Confirme a mesma impressora dentro do RawBT.`);}catch{toast.error('Nenhum dispositivo foi selecionado.');}}
+return <div className="mt-4 rounded-xl border border-border p-3 space-y-2"><p className="text-sm font-semibold">Dispositivo: {device??'nenhum conectado'}</p><div className="flex flex-wrap gap-2"><Button type="button" variant="outline" onClick={()=>void connect()}><Bluetooth/>Conectar ao dispositivo</Button><Button type="button" variant="outline" onClick={()=>{window.location.href=RAWBT_APP_URL;}}><Smartphone/>Abrir RawBT</Button>{device&&<Button type="button" variant="ghost" onClick={()=>{saveRawbtDevice(null);setDevice(null);}}><Unplug/>Desconectar</Button>}</div><p className="text-xs text-muted-foreground">Escolha a impressora aqui antes de imprimir pelo RawBT. No Android, a busca Bluetooth abre direto; se não abrir, o RawBT é aberto para selecionar a impressora.</p></div>;}

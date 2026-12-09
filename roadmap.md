@@ -9,7 +9,7 @@
 - [x] Clientes, exclusão da fidelidade e reinício da contagem de visitas sem apagar histórico; telas ainda não verificadas ponta a ponta.
 - [x] Parcerias, contratos, aceite, ativação e renovação verificados com dados temporários; publicação, edição, recusa, desativação e vencimento sincronizados com a Home.
 - [ ] Notificações com painel fechado — depende de conexão Firebase Cloud Messaging com web push.
-- [ ] Migração real para Firebase — depende do projeto de destino, acesso seguro, backup e validação; não substituir nem publicar o sistema atual.
+- [ ] Migração real para Firebase — adiada pela usuária (pular esta etapa).
 - [ ] Cloudinary, Instagram oficial e e-mail de contratos — dependem das conexões externas ainda não disponíveis.
 - [x] Testados: banner público mobile, tutorial, ajuda contextual, conta financeira e pagamento/cancelamento auditado; 27 testes automatizados passaram.
 - [x] Ampliar a logo até a altura da faixa branca e verificar em celular e computador.
@@ -47,3 +47,5 @@
 - [ ] Obter exportação protegida do banco e cópia dos arquivos antes de qualquer transferência.
 - [ ] Adaptar login, permissões e operações de pedidos, fidelidade, pagamentos e parcerias; testar em destino isolado.
 - [ ] Transferir e comparar registros e arquivos; manter sistema atual até validação completa.
+- [x] RawBT: botão "Conectar ao dispositivo" antes de imprimir.
+- [x] Aprovar parceiro publica na hora na Home.

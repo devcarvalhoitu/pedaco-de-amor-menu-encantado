@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import { CartProvider } from "@/components/cart-provider";
 import { Toaster } from "@/components/ui/sonner";
+import { ConfirmHost } from "@/components/confirm-dialog";
 import { supabase } from "@/integrations/supabase/client";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -142,6 +143,7 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <CartProvider><Outlet /></CartProvider>
       <Toaster position="top-center" richColors />
+      <ConfirmHost />
     </QueryClientProvider>
   );
 }

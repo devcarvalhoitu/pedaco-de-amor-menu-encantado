@@ -49,3 +49,5 @@
 - [ ] Transferir e comparar registros e arquivos; manter sistema atual até validação completa.
 - [x] RawBT: botão "Conectar ao dispositivo" antes de imprimir.
 - [x] Aprovar parceiro publica na hora na Home.
+- [x] Trocar janelas de confirmação do navegador por aviso do site.
+- [x] Ocultar selo Edit with Lovable.
